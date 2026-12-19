@@ -13,7 +13,9 @@ import java.util.Scanner;
 public class StudentView {
     private static final StudentView INSTANCE = new StudentView();
     private StudentView() {}
-    public static StudentView getInstance() { return INSTANCE; }
+    public static StudentView getInstance() {
+        return INSTANCE;
+    }
 
     private final ResourceController resourceController = ResourceController.getInstance();
     private final ReserveController reserveController = ReserveController.getInstance();

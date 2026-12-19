@@ -1,0 +1,4 @@
+83835609,未登录,2026-12-19T17:12:59.948,system.service.UserService.executeRegister,用户注册,[zxy, 123456, admin],失败:账号已存在！,账号已存在！
+D0DE3023,未登录,2026-12-19T17:13:12.346,system.service.UserService.executeLogin,用户登录,[123456, 1],失败:用户不存在！,用户不存在！
+12B03222,未登录,2026-12-19T17:13:18.752,system.service.UserService.executeLogin,用户登录,[zxy, 123456],成功:登录成功！欢迎，zxy,
+606BE12B,未登录,2026-12-19T18:19:21.670,system.service.UserService.executeLogin,用户登录,[zxy, 123456],成功:登录成功！欢迎，zxy,

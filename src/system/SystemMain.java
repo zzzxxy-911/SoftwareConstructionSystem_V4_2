@@ -9,6 +9,7 @@ import java.util.Scanner;
  */
 public class SystemMain {
     public static void main(String[] args) {
+        system.dao.DaoFactory.getOperationLogDao().loadLogs();
         Scanner scanner = new Scanner(System.in);
         MainView.getInstance().startView(scanner);
         scanner.close();

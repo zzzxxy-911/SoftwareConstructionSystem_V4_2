@@ -8,10 +8,13 @@ import system.enums.ReserveStatus;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+import system.common.annotation.OperationLog;
+
 
 /**
  * 预约业务逻辑类（饿汉单例 + 状态机 + V4.1 高阶 Stream 统计）
  */
+@SuppressWarnings("unused")
 public class ReserveRecordService {
 
     // 饿汉单例
@@ -27,6 +30,7 @@ public class ReserveRecordService {
 
 
     /** 提交预约申请 */
+    @OperationLog("提交预约申请")
     public Result<Void> submitReserve(String resourceId, String username,
                                       LocalDateTime start, LocalDateTime end, String remark) {
         List<CampusResource> resList = resourceDao.findAllResources();
@@ -69,6 +73,7 @@ public class ReserveRecordService {
     }
 
     /** 取消预约（状态机控制） */
+    @OperationLog("取消预约")
     public Result<Void> cancelReserve(String recordId, String username) {
         List<ReserveRecord> records = reserveDao.findAllReserves();
         ReserveRecord record = records.stream().filter(r -> r.getRecordId().equals(recordId)).findFirst()
@@ -97,6 +102,7 @@ public class ReserveRecordService {
     }
 
     /** 审核预约（状态机控制） */
+    @OperationLog("审核预约")
     public Result<Void> auditReserve(String recordId, boolean isPass, String rejectReason) {
         List<ReserveRecord> records = reserveDao.findAllReserves();
         ReserveRecord record = records.stream().filter(r -> r.getRecordId().equals(recordId)).findFirst()

@@ -20,6 +20,7 @@ public class Result<T> {
         return new Result<>(true, "操作成功", data);
     }
     public static <T> Result<T> success(String msg) {
+
         return new Result<>(true, msg, null);
     }
     public static <T> Result<T> success(String msg, T data) {

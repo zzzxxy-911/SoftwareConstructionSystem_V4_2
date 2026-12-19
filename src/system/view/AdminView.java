@@ -6,7 +6,7 @@ import system.entity.*;
 import java.util.Scanner;
 
 /**
- * 管理员视图（V4.1 新增统计报表展示入口）
+ * 管理员视图（V4.2 新增操作日志查询）
  */
 @SuppressWarnings("unused")
 public class AdminView {
@@ -19,6 +19,7 @@ public class AdminView {
 
     private final ResourceController resourceController = ResourceController.getInstance();
     private final ReserveController reserveController = ReserveController.getInstance();
+    private final LogController logController = LogController.getInstance();
 
     public void startView(Scanner scanner, User currentUser) {
         boolean running = true;
@@ -26,7 +27,7 @@ public class AdminView {
             System.out.println("\n--- 管理员菜单 ---");
             System.out.println("1. 新增资源  2. 查询资源  3. 修改资源  4. 删除资源");
             System.out.println("5. 查看全部预约  6. 审核预约  7. 条件查询预约");
-            System.out.println("8. 数据统计报表  9. 注销");
+            System.out.println("8. 数据统计报表  9. 操作日志查询  10. 注销");
             System.out.print("请输入：");
             String choice = scanner.nextLine();
 
@@ -39,16 +40,14 @@ public class AdminView {
                 case "6": handleAuditReserve(scanner); break;
                 case "7": handleSearchReserves(scanner); break;
                 case "8": displayStatsMenu(scanner); break;
-                case "9": running = false; System.out.println("注销成功。"); break;
+                case "9": displayLogMenu(scanner); break;
+                case "10": running = false; System.out.println("注销成功。"); break;
                 default: System.out.println("无效！");
             }
         }
     }
 
-    /**
-     * V4.1 新增：数据统计报表子菜单
-     * 职责：接收输入，调用 Controller，展示 Result
-     */
+    /** 数据统计报表子菜单（V4.1） */
     private void displayStatsMenu(Scanner scanner) {
         boolean inStats = true;
         while (inStats) {
@@ -80,7 +79,31 @@ public class AdminView {
         }
     }
 
-    // ================= 原有方法保持不变 =================
+    /** 操作日志查询子菜单（V4.2 新增） */
+    private void displayLogMenu(Scanner scanner) {
+        boolean inLog = true;
+        while (inLog) {
+            System.out.println("\n--- 操作日志菜单 ---");
+            System.out.println("1. 查询全部日志(按时间倒序)");
+            System.out.println("2. 按用户名筛选日志");
+            System.out.println("3. 返回");
+            System.out.print("请输入：");
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1": printResult(logController.handleAllLogs()); break;
+                case "2":
+                    System.out.print("请输入要筛选的用户名：");
+                    printResult(logController.handleUserLogs(scanner.nextLine()));
+                    break;
+                case "3": inLog = false; break;
+                default: System.out.println("无效选项！");
+            }
+        }
+    }
+
+    // ================= 资源管理功能 =================
+
     private void handleAddResource(Scanner scanner) {
         System.out.print("名称："); String n = scanner.nextLine();
         System.out.print("类型："); String t = scanner.nextLine();
@@ -100,6 +123,8 @@ public class AdminView {
         System.out.print("资源ID："); String id = scanner.nextLine();
         printResult(resourceController.handleDeleteResource(id));
     }
+
+    // ================= 预约审核功能 =================
 
     private void handleAuditReserve(Scanner scanner) {
         System.out.print("预约单号："); String rid = scanner.nextLine();

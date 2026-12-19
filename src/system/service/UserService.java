@@ -5,7 +5,9 @@ import system.dao.UserDao;
 import system.dao.DaoFactory;
 import system.entity.User;
 import java.util.List;
+import system.common.annotation.OperationLog;
 
+@SuppressWarnings("unused")
 public class UserService {
     private static final UserService INSTANCE = new UserService();
     private UserService() {}
@@ -15,6 +17,7 @@ public class UserService {
 
     private final UserDao userDao = DaoFactory.getUserDao();
 
+    @OperationLog("用户登录")
     public Result<User> executeLogin(String username, String password) {
         List<User> userList = userDao.findAllUsers();
         User target = userList.stream().filter(u -> u.getUsername().equals(username)).findFirst()
@@ -25,6 +28,7 @@ public class UserService {
         return Result.success("登录成功！欢迎，" + target.getUsername(), target);
     }
 
+    @OperationLog("用户注册")
     public Result<Void> executeRegister(String username, String password, String role) {
         if (username == null || username.trim().isEmpty()){
             throw new ParamEmptyException("账号不能为空！");

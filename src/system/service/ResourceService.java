@@ -5,7 +5,10 @@ import system.dao.*;
 import system.entity.CampusResource;
 import java.util.*;
 import java.util.stream.Collectors;
+import system.common.annotation.OperationLog;
 
+
+@SuppressWarnings("unused")
 public class ResourceService {
     private static final ResourceService INSTANCE = new ResourceService();
     private ResourceService() {}
@@ -16,6 +19,7 @@ public class ResourceService {
     private final ResourceDao resourceDao = DaoFactory.getResourceDao();
     private final ReserveRecordDao reserveDao = DaoFactory.getReserveRecordDao();
 
+    @OperationLog("新增校园资源")
     public Result<Void> addResource(String name, String type, String location, String desc) {
         if (name == null || name.trim().isEmpty()) {
             throw new ParamEmptyException("资源名称不能为空！");
@@ -44,12 +48,14 @@ public class ResourceService {
         return Result.success("查询成功", list);
     }
 
+    @OperationLog("修改校园资源")
     public Result<Void> updateResource(String id, String newName, String newStatus) {
         List<CampusResource> list = resourceDao.findAllResources();
         CampusResource target = list.stream().filter(r -> r.getId().equals(id)).findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("找不到该ID对应的资源！"));
         target.setName(newName);
-        if (!newStatus.equals("AVAILABLE") && !newStatus.equals("OCCUPIED") && !newStatus.equals("DISABLED")) {
+        if (!newStatus.equals("AVAILABLE") && !newStatus.equals("OCCUPIED")
+                && !newStatus.equals("DISABLED")) {
             throw new BusinessException("状态非法！");
         }
         target.setStatus(newStatus);
@@ -57,6 +63,7 @@ public class ResourceService {
         return Result.success("资源更新成功！");
     }
 
+    @OperationLog("删除校园资源")
     public Result<Void> deleteResource(String id) {
         List<CampusResource> list = resourceDao.findAllResources();
         CampusResource target = list.stream().filter(r -> r.getId().equals(id)).findFirst()

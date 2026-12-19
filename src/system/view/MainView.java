@@ -12,7 +12,9 @@ import java.util.Scanner;
 public class MainView {
     private static final MainView INSTANCE = new MainView();
     private MainView() {}
-    public static MainView getInstance() { return INSTANCE; }
+    public static MainView getInstance() {
+        return INSTANCE;
+    }
 
     private final UserController userController = UserController.getInstance();
 
@@ -40,6 +42,7 @@ public class MainView {
         printResult(result);
         if (result.isSuccess()) {
             User user = result.getData();
+            System.setProperty("currentUser", user.getUsername());
             if ("admin".equals(user.getRole())) {
                 AdminView.getInstance().startView(scanner, user);
             } else {
